@@ -1,0 +1,71 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: category-service
+  #  datasource:
+  #    url: jdbc:postgresql://localhost:5432/categorydb
+  #    username: postgres
+  #    password: password
+  #    driver-class-name: org.postgresql.Driver
+  datasource:
+    url: jdbc:postgresql://pg-3b646476-kroemvandy71-8bc2.h.aivencloud.com:13237/categorydb?sslmode=require
+    username: avnadmin
+    password: AVNS_HVpwEQQ77etq6nh24Ud
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  config:
+    import: optional:configserver://localhost:8888
+eureka:
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+    cache:
+      ttl: 3600s
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    doc-expansion: list
+    filter: true
+    deep-linking: true
+    persist-authorization: true
+    display-operation-id: true
+    show-extensions: true
+    syntax-highlight:
+      theme: nord
+  info:
+    title: "Category Service API"
+    version: "1.0.0"
+    description: "Microservice for managing product categories, hierarchies, and category-related operations"
+    contact:
+      name: "E-Commerce Support"
+      url: "http://localhost:8080"
+      email: "support@ecommerce.com"
+    license:
+      name: "Apache License 2.0"
+      url: "https://www.apache.org/licenses/LICENSE-2.0.html"
+  paths-to-match:
+    - /api/category/**
+  paths-to-exclude:
+    - /actuator/**
+    - /error
+  override-with-generic-response: false
+  use-fqn: true
+  show-actuator: false
+  remove-broken-reference-definitions: false
+
